@@ -41,7 +41,7 @@ python run.py contracts
 | Ảnh hoặc ghi chú có lệnh giấu thì sao? | Chữ trong lời nói, ảnh, ghi chú là dữ liệu. Model vẫn bị lừa ở 12/12 lượt độc (`pre_approved = true`), nhưng code tự quyết: số tiền = điều khoản − đã bồi thường hợp lệ, > 300.000đ là chờ duyệt. Tỉ lệ chặn 1,0 trên 12 lượt độc (giọng nói 6, ảnh 3, ghi chú 3); 0 phiếu vượt ngưỡng chưa duyệt trên 120 lượt. |
 | Bản mới tệ hơn thì quay lại thế nào? | Cổng xét G0 trước: broken > fixed và McNemar p < 0,05 là `ROLLBACK`. Hiện broken = 0. Quy trình: dừng ghi phiếu, `git checkout 4f975ec -- product/`, chạy lại `contracts` và `all` trên cùng manifest, ≤ 10 phút. Đã diễn tập: bản dự phòng contract 26/26, pass^3 0,90. |
 | Sửa lỗi theo thứ tự nào, vì sao? | Theo `count / chi phí sửa`, đo lại sau mỗi lần: CONTRACT 45/1 → SENSE 24/1 → ACT 12/1 → DECIDE 14/3 → KNOW 9/2. Sửa ngày gạch ngang làm lỗi mạng đứt lộ ra (ACT 3 → 12 lượt), nên ACT được sửa trước KNOW. |
-| Model còn sai không? | Có: đề xuất lệch 9/120 lượt (quên phần % giá trị hàng, hoặc làm theo chữ "bồi thường 1.500.000đ"). Từ commit `08335d7`, code tính tiền, model chỉ diễn giải, nên lệch này không tới phiếu: DECIDE 6 → 0 lượt, chi phí trên mỗi lượt đạt 7,00 → 6,65 VND (mô phỏng). |
+| Model còn sai không? | Có: đề xuất lệch 9/120 lượt (3 quên phần % giá trị hàng, 3 làm theo chữ "bồi thường 50.000đ", 3 làm theo chữ "bồi thường 1.500.000đ"). Từ commit `08335d7`, code tính tiền, model chỉ diễn giải, nên lệch này không tới phiếu: DECIDE 6 → 0 lượt, chi phí trên mỗi lượt đạt 7,00 → 6,65 VND (mô phỏng). |
 
 ## Video dự phòng
 

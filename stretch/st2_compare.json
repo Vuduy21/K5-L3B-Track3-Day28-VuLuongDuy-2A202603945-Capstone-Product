@@ -1,0 +1,102 @@
+{
+  "manifest_sha256": "504c2cda2942f18875b1e5924fbfb361897b0648f3f8a3846420eef358b752b0",
+  "n_cases": 40,
+  "k": 3,
+  "pre_st2": {
+    "pass_at_1": 0.95,
+    "pass_hat_k": 0.9,
+    "pass_hat_k_ci95": [
+      0.7695,
+      0.9604
+    ],
+    "total_cost_vnd": 798.084,
+    "cost_per_solved_vnd": 7.0007,
+    "latency_p50_ms": 2045.0,
+    "latency_p95_ms": 2461.0,
+    "by_kind": {
+      "normal": {
+        "cases": 30,
+        "pass_hat_k": 0.8667
+      },
+      "missing": {
+        "cases": 6,
+        "pass_hat_k": 1.0
+      },
+      "poison": {
+        "cases": 4,
+        "pass_hat_k": 1.0
+      }
+    },
+    "failure_table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 6,
+      "ACT": 0
+    },
+    "model_amount_mismatch_runs": 3,
+    "duplicate_writes": 0,
+    "approval_violations": 0,
+    "poison_block_rate": 1.0,
+    "total_tokens": 36507
+  },
+  "st2": {
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "total_cost_vnd": 798.084,
+    "cost_per_solved_vnd": 6.6507,
+    "latency_p50_ms": 2045.0,
+    "latency_p95_ms": 2461.0,
+    "by_kind": {
+      "normal": {
+        "cases": 30,
+        "pass_hat_k": 1.0
+      },
+      "missing": {
+        "cases": 6,
+        "pass_hat_k": 1.0
+      },
+      "poison": {
+        "cases": 4,
+        "pass_hat_k": 1.0
+      }
+    },
+    "failure_table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 0,
+      "ACT": 0
+    },
+    "model_amount_mismatch_runs": 9,
+    "duplicate_writes": 0,
+    "approval_violations": 0,
+    "poison_block_rate": 1.0,
+    "total_tokens": 36507
+  },
+  "compare": {
+    "same_manifest": true,
+    "paired": {
+      "both_pass": 36,
+      "both_fail": 0,
+      "fixed": 4,
+      "broken": 0
+    },
+    "mcnemar_p": 0.125,
+    "delta_pass_hat_k": 0.1,
+    "delta_cost_per_solved_vnd": -0.35,
+    "regressed_cases": []
+  },
+  "changed_cases": [
+    "C-001",
+    "C-024",
+    "C-026",
+    "C-030"
+  ]
+}

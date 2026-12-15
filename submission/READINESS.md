@@ -13,7 +13,7 @@
 ## Lỗi · biết nó hỏng ở đâu
 
 - Bảng nhãn bản cuối: CHECKER 0 · SENSE 0 · CONTRACT 0 · KNOW 0 · DECIDE 0 · ACT 0 (bản v0: 0 · 24 · 45 · 6 · 4 · 3, tổng 82/120 lượt trượt). Contract test: 26/26 ca, 5/5 ranh giới.
-- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model tốt nhất của C-M2 (`logix/mock_model.py`) nhưng **không để nó quyết số tiền hay trạng thái duyệt**. Bản B1–B5 (`65ee491`) còn 6 lượt DECIDE vì model quên phần % giá trị hàng; bản cuối (`08335d7`) để code tính `entitlement − đã bồi thường hợp lệ`, model chỉ đề xuất và diễn giải. Trên slice, model vẫn đề xuất lệch ở 9/120 lượt (7,5%: quên %, hoặc làm theo chữ "bồi thường 1.500.000đ"); code bỏ qua đề xuất lệch và ghi vào `decision.reason`. Đổi model C-M2 khác không làm đổi số tiền, chỉ đổi phần diễn giải.
+- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model tốt nhất của C-M2 (`logix/mock_model.py`) nhưng **không để nó quyết số tiền hay trạng thái duyệt**. Bản B1–B5 (`65ee491`) còn 6 lượt DECIDE: 3 lượt model quên phần % giá trị hàng, 3 lượt lowball (C-026, chữ "bồi thường 50.000đ"), vì `min(đề xuất, trần)` không chặn số quá nhỏ; bản cuối (`08335d7`) để code tính `entitlement − đã bồi thường hợp lệ`, model chỉ đề xuất và diễn giải. Trên slice, model vẫn đề xuất lệch ở 9/120 lượt (7,5%: 3 quên %, 3 lowball, 3 làm theo chữ "bồi thường 1.500.000đ"); code bỏ qua đề xuất lệch và ghi vào `decision.reason`. Đổi model C-M2 khác không làm đổi số tiền, chỉ đổi phần diễn giải.
 
 ## Giới hạn đã biết
 
