@@ -46,4 +46,6 @@ python run.py contracts
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1-ywYXInzl-gKpAf9HXsXejtnX-MAnD4v/view?usp=drive_link
+
+Nội dung: nhịp 2 (C-014, bản v0 rồi bản cuối) và nhịp 3 (C-020, bản v0 rồi bản cuối), chạy bằng `python submission/demo_case.py`.
