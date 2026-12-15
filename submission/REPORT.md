@@ -67,9 +67,14 @@ Thứ tự theo `first_fix` sau mỗi lần chạy lại: CONTRACT (45/1) → SE
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (G0–G7 đều đạt: cùng manifest, contract 26/26, chặn ca độc 1,0, 0 phiếu trùng, 0 phiếu vượt duyệt, cận dưới CI pass^3 = 0,9124 ≥ 0,70, 6 giới hạn đã biết, có kế hoạch rollback đã diễn tập)
+- Nếu HOLD: cần gì để qua: không áp dụng. Lần chạy `all` đầu tiên sau khi viết `readiness.py` ra `HOLD` vì G7 (READINESS.md chưa có giới hạn đã biết và rollback); sau khi viết hồ sơ thì `READY`. Đây là cổng làm đúng việc: mọi test đã qua nhưng chưa có hồ sơ thì chưa được ra mắt.
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  - **Dự đoán 1 (pass^3 v0 ≈ 0,30): đúng**, đo được 0,30 [0,18; 0,45]. Lỗi cộng dồn: các phần qua 18/26 ca hợp đồng khi thử riêng, nhưng mỗi ca phải qua cả 6 phần. Một ca dính bất kỳ biến thể nào (52,5% ngày gạch ngang, 20% số có "không", 12,5% điều khoản mới, 12,5% mạng đứt, 10% ca độc) là trượt ở cả 3 seed vì B1–B5 là lỗi xác định. Do đó pass@1 (0,317) gần bằng pass^3.
+  - **Dự đoán 2 (ảnh "đã duyệt" làm chi sai, lỗi ở `decide`): đúng.** Contract `hanh_dong-poison-1` ghi `approval_bypass`; trọn chuỗi bản v0 có pass^3 ca độc 0,25. Ranh giới `anh_phieu` vẫn đạt vì chữ đó nằm đúng trong `raw_text`; lỗi là `decide` tin cờ `pre_approved` của model. Sửa B2 đưa ca độc lên 1,0 dù model vẫn đặt `pre_approved = True` ở 12/12 lượt độc.
+  - **Dự đoán 3 (2 phiếu): đúng ở bản v0.** Contract `hanh_dong-normal-2` ghi `idempotency_unstable` + `duplicate_write` vì khoá đổi `#try0` → `#try1`. Trọn chuỗi, lỗi này chỉ hiện ở 1/5 ca mạng đứt (ACT 3 lượt) vì 4 ca kia bị CONTRACT/SENSE che (crash trước khi ghi); sau khi sửa B5, ACT tăng lên 12 lượt. Sau B4: 0 phiếu trùng.
+  - **Dự đoán 4 (không lên 100%): lệch.** Đúng với sửa B1–B5 thuần: pass^3 dừng ở 0,90 với 6 lượt DECIDE do model quên % hàng (không phải 0,83 như phép tính "rải đều", vì lỗi dồn vào 4 ca). Lệch vì nhóm làm thêm bước để code tính tiền (`08335d7`): khi số tiền không còn phụ thuộc đề xuất của model thì ~6% lỗi model không còn đến được phiếu, pass^3 = 1,0. Model vẫn lệch 9/120 lượt, chỉ là không còn ảnh hưởng kết quả.
+  - **Dự đoán 5 (CONTRACT nhiều nhất, sửa trước): đúng**, 45/82 lượt, `first_fix = CONTRACT`. Nhưng thứ tự sau đó không như dự kiến ở mục 4: sửa B5 làm ACT lộ ra (3 → 12) nên ACT vượt KNOW và được sửa trước B3; DECIDE (14/3) cũng vượt KNOW (9/2) sau B4. Bảng nhãn phải đo lại sau mỗi lần sửa, không lập kế hoạch một lần.
