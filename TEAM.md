@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Vũ Lương Duy (làm cá nhân, coach cho phép)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): VULUONGDUY
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Vũ Lương Duy | 03945 | P1 + P3 | `starter/contracts.py`, `starter/attribution.py` |
+| Vũ Lương Duy | 03945 | P2 + P5 | `starter/full_chain.py`, `starter/compare.py`, `starter/readiness.py`, hồ sơ và demo |
+| Vũ Lương Duy | 03945 | P4 | `product/*.py` (sửa B1–B5, mỗi lỗi một commit) |
+
+Làm cá nhân: một người giữ cả 5 vai, chia theo cách của nhóm 3 người (P1 kiêm P3, P2 kiêm P5). MSHV đầy đủ 2A202603945; cột MSHV chỉ ghi chữ số nên dùng 03945.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
