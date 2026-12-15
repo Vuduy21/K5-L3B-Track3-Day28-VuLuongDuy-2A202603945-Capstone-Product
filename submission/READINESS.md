@@ -47,5 +47,5 @@
 - `results/cp5_readiness.json`: `READY`, `blocked = []`; G0–G7 đều đạt.
 - Xét `ROLLBACK` (G0) **trước** mọi quy tắc khác: bản mới tệ hơn có ý nghĩa thống kê thì quay lại, không cần xét tiếp.
 - `blocked` liệt kê **mọi** quy tắc bị chặn theo thứ tự G1→G7, không dừng ở quy tắc đầu tiên. Hồ sơ cần cho người đọc thấy hết chỗ thiếu.
-- `count_known_limits` chỉ đếm gạch đầu dòng trong đúng mục `## Giới hạn đã biết`, bỏ dòng còn `_(điền)_`.
+- `count_known_limits` chỉ đếm gạch đầu dòng trong đúng mục `## Giới hạn đã biết`, bỏ dòng còn chỗ trống chưa điền của mẫu.
 - Cổng có thể ra `HOLD` dù mọi test qua: ví dụ nhóm chưa viết giới hạn đã biết. Đó là cổng làm đúng việc.
