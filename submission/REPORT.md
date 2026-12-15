@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 24 | _(điền)_ | _(điền)_ |
+| CONTRACT | 45 | _(điền)_ | _(điền)_ |
+| KNOW | 6 | _(điền)_ | _(điền)_ |
+| DECIDE | 4 | _(điền)_ | _(điền)_ |
+| ACT | 3 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `CONTRACT` (45 lượt / chi phí 1 = 45, so với SENSE 24/1, KNOW 6/2, DECIDE 4/3, ACT 3/1). Có theo: CONTRACT chiếm 45/82 lượt trượt (15 ca, tất cả có tag `date_dash`), rẻ nhất để sửa (chuẩn hoá ngày `dd-mm-yyyy` → ISO ở `receipt.py`), và đang che các lỗi phía sau. Thứ tự dự kiến tiếp theo: SENSE (B1, số có "không") → KNOW (B3) → ACT (B4) → DECIDE (B2), đo lại sau mỗi lần sửa.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: mạng đứt sau khi ghi (`timeout`) có ở 5 ca nhưng bản v0 chỉ gắn ACT cho 1 ca (3 lượt). 4 ca còn lại bị CONTRACT (3 ca có thêm `date_dash`: `decide.py` crash trước khi kịp ghi phiếu) hoặc SENSE (1 ca) che. Tương tự, điều khoản mới (`new_policy`) có ở 5 ca nhưng KNOW chỉ hiện ở 2 ca. Dự kiến sau khi sửa CONTRACT và SENSE, số lượt ACT và KNOW sẽ **tăng** trước khi giảm.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
