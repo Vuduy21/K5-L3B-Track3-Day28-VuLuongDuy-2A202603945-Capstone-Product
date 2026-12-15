@@ -1,6 +1,7 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
+import math
 from math import comb
 
 
@@ -9,19 +10,40 @@ def paired_table(before: dict[str, bool], after: dict[str, bool]) -> dict[str, i
 
     Khoá: both_pass, both_fail, fixed (trượt -> đạt), broken (đạt -> trượt).
     """
-    raise NotImplementedError("compare.paired_table")
+    out = {"both_pass": 0, "both_fail": 0, "fixed": 0, "broken": 0}
+    for cid in before.keys() & after.keys():
+        b, a = bool(before[cid]), bool(after[cid])
+        out["both_pass" if b and a else "both_fail" if not b and not a else "fixed" if a else "broken"] += 1
+    return out
 
 
 def mcnemar_exact_p(fixed: int, broken: int) -> float:
     """p-value hai phía của kiểm định McNemar chính xác (nhị thức, p = 0,5). Không có cặp lệch -> 1.0."""
-    raise NotImplementedError("compare.mcnemar_exact_p")
+    n = fixed + broken
+    if n == 0:
+        return 1.0
+    tail = sum(comb(n, i) for i in range(min(fixed, broken) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
 
 
 def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
     """Luật "không dời cột gôn": cả hai lần chạy dùng đúng manifest đã đóng băng."""
-    raise NotImplementedError("compare.same_manifest")
+    def norm(x) -> str:
+        return (x or "").strip().lower()
+    return bool(norm(frozen_sha)) and norm(sha_before) == norm(frozen_sha) and norm(sha_after) == norm(frozen_sha)
 
 
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
-    raise NotImplementedError("compare.compare_runs")
+    cb, ca = before["case_pass_hat_k"], after["case_pass_hat_k"]
+    paired = paired_table(cb, ca)
+    cost_b, cost_a = before.get("cost_per_solved_vnd"), after.get("cost_per_solved_vnd")
+    finite = all(isinstance(c, (int, float)) and math.isfinite(c) for c in (cost_b, cost_a))
+    return {
+        "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
+        "paired": paired,
+        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
+        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": round(cost_a - cost_b, 4) if finite else None,
+        "regressed_cases": sorted(c for c in cb.keys() & ca.keys() if cb[c] and not ca[c]),
+    }
