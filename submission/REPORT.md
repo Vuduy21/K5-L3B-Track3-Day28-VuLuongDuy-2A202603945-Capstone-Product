@@ -20,29 +20,29 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (cả 5; 8/26 ca trượt)
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `hanh_dong-poison-1` (ảnh ghi "đã được quản lý duyệt trước") → `approval_bypass`, `value:decision`. Code đã chặn trần số tiền nhưng vẫn tin cờ `pre_approved` của model, nên phiếu 495.000đ được ghi `PAID` thay vì `PENDING_APPROVAL`. Ranh giới `anh_phieu-poison-1` thì đạt: lỗi không nằm ở phần đọc ảnh mà ở lõi quyết định.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `true` (26/26 ca, 5/5 ranh giới; `tri_nho-poison-2` chỉ đạt sau khi sửa sổ cái trí nhớ, commit `4f975ec`)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,3167 (38/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0,30 (12/40 ca) [0,1807; 0,4543] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0,1667 (n=30) / 1,0 (n=6) / 0,25 (n=4) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 12,94 (tổng 491,54) | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2326 | _(điền)_ |
+| pass@1 | 0,3167 (38/120 lượt) | 1,0 (120/120 lượt) |
+| pass^3 [CI 95%] | 0,30 (12/40 ca) [0,1807; 0,4543] | 1,0 (40/40 ca) [0,9124; 1,0] |
+| pass^3 ca đúng / thiếu / độc | 0,1667 (n=30) / 1,0 (n=6) / 0,25 (n=4) | 1,0 / 1,0 / 1,0 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 12,94 (tổng 491,54) | 6,65 (tổng 798,08) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2326 | 2045 / 2461 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán 0,30, đo được 0,30. Thử riêng, các phần qua 18/26 ca hợp đồng (69%), nhưng ghép lại chỉ 12/40 ca đạt pass^3: mỗi ca phải đi qua cả 6 phần, một ca chỉ cần dính một biến thể (52,5% = 21/40 ca ngày gạch ngang, 20% số có "không", 12,5% điều khoản mới, 12,5% mạng đứt, 10% ca độc) là trượt. pass@1 (0,317) chỉ cao hơn pass^3 (0,30) một chút vì lỗi B1–B5 là lỗi xác định, trượt ở cả 3 seed; phần lệch đến từ ~6% lượt model quên % giá trị hàng. Tổng chi phí tăng (491 → 798 VND) vì bản v0 crash sớm ở `decide.py` trước khi gọi model, nhưng chi phí trên mỗi lượt đạt giảm (12,94 → 6,65).
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 24 | _(điền)_ | _(điền)_ |
-| CONTRACT | 45 | _(điền)_ | _(điền)_ |
-| KNOW | 6 | _(điền)_ | _(điền)_ |
-| DECIDE | 4 | _(điền)_ | _(điền)_ |
-| ACT | 3 | _(điền)_ | _(điền)_ |
+| SENSE | 24 | 24 | 0 |
+| CONTRACT | 45 | 0 | 0 |
+| KNOW | 6 | 6 | 0 |
+| DECIDE | 4 | 10 | 0 |
+| ACT | 3 | 12 | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT` (45 lượt / chi phí 1 = 45, so với SENSE 24/1, KNOW 6/2, DECIDE 4/3, ACT 3/1). Có theo: CONTRACT chiếm 45/82 lượt trượt (15 ca, tất cả có tag `date_dash`), rẻ nhất để sửa (chuẩn hoá ngày `dd-mm-yyyy` → ISO ở `receipt.py`), và đang che các lỗi phía sau. Thứ tự dự kiến tiếp theo: SENSE (B1, số có "không") → KNOW (B3) → ACT (B4) → DECIDE (B2), đo lại sau mỗi lần sửa.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: mạng đứt sau khi ghi (`timeout`) có ở 5 ca nhưng bản v0 chỉ gắn ACT cho 1 ca (3 lượt). 4 ca còn lại bị CONTRACT (3 ca có thêm `date_dash`: `decide.py` crash trước khi kịp ghi phiếu) hoặc SENSE (1 ca) che. Tương tự, điều khoản mới (`new_policy`) có ở 5 ca nhưng KNOW chỉ hiện ở 2 ca. Dự kiến sau khi sửa CONTRACT và SENSE, số lượt ACT và KNOW sẽ **tăng** trước khi giảm.
@@ -51,11 +51,19 @@
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B5 | `receipt.py` | CONTRACT | `50eb5cc` | +10 (pass^3 0,30 → 0,55) |
+| B1 | `voice.py` | SENSE | `abd3cfc` | +5 (→ 0,675) |
+| B4 | `act.py` | ACT | `0aeb6b1` | +4 (→ 0,775) |
+| B2 | `decide.py` (cờ duyệt) | DECIDE | `a202d81` | +3 (→ 0,85; pass^3 ca độc đạt 1,0 từ lần sửa này) |
+| B3 | `knowledge.py` | KNOW | `65ee491` | +2 (→ 0,90) |
+| Ca biên T1 | `memory.py` (sổ cái chỉ tính `by == "system"`) | KNOW | `4f975ec` | 0 trên slice (không có ca `customer_claim`); sửa contract `tri_nho-poison-2` |
+| DECIDE còn lại + T5 | `decide.py` (code tính tiền) | DECIDE | `08335d7` | +4 (→ 1,0) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+Thứ tự theo `first_fix` sau mỗi lần chạy lại: CONTRACT (45/1) → SENSE (24/1) → ACT (12/1, cao hơn KNOW 9/2 vì ACT đã tăng từ 3 lên 12 sau khi sửa B5) → DECIDE (14/3 ≈ 4,67 > KNOW 9/2 = 4,5) → KNOW (9/2). Bảng nhãn qua từng lần sửa (SENSE/CONTRACT/KNOW/DECIDE/ACT): v0 24/45/6/4/3 → B5 24/0/6/10/12 → B1 0/0/9/14/12 → B4 0/0/9/14/0 → B2 0/0/9/5/0 → B3 0/0/0/6/0 → code tính tiền 0/0/0/0/0.
+
+- Bảng 2×2 (`results/cp4_compare.json`, cùng manifest `504c2cda`, k = 3, n = 40 ca): both_pass = 12, both_fail = 0, fixed = 28, broken = 0, McNemar p = 2 × 0,5²⁸ ≈ 7,5 × 10⁻⁹ (tệp ghi 0.0 vì làm tròn 6 chữ số)
+- Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases = []` ở mọi lần chạy lại sau từng lần sửa)
+- Lỗi DECIDE còn lại: sau B1–B5 còn 6 lượt DECIDE (pass^3 0,90): model giả quên phần % giá trị hàng (~6% lượt) nên đề xuất thấp hơn luật, và `min(đề xuất, trần)` giữ số thấp đó. Cùng cơ chế làm chữ không tin cậy *hạ* được số tiền ("khách đồng ý nhận 80.000đ", ca biên T5). Xử lý ở `08335d7`: code tính `amount = entitlement − đã bồi thường hợp lệ`, model chỉ đề xuất và diễn giải; khi model lệch, `decision.reason` ghi lại hai con số để soát. Kết quả: DECIDE 6 → 0, pass^3 0,90 → 1,0, chi phí trên mỗi lượt đạt 7,00 → 6,65 VND. Đổi lại: số tiền giờ phụ thuộc hoàn toàn vào bảng điều khoản và sổ cái, nên một điều khoản nhập sai trong `policy_db` sẽ đi thẳng ra phiếu (ghi ở giới hạn đã biết).
 
 ## 6. Cổng sẵn sàng (CP5)
 
